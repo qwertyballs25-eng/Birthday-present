@@ -142,8 +142,162 @@ body {
   margin: 6px auto 0;
 }
 
-.hk-scene-card .cake {
-  margin-top: 4px;
+/* Cake scene: sliding puzzle (wider card) */
+.hk-puzzle-card {
+  max-width: min(96vw, 400px);
+}
+
+.cake-puzzle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(82vw, 320px);
+  aspect-ratio: 1;
+  margin: 0 auto 12px;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff5f9, #ffe8f0);
+  box-shadow: inset 0 2px 10px rgba(227, 30, 36, 0.08);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.cake-puzzle__tile {
+  position: relative;
+  border: none;
+  border-radius: 11px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  background-color: #f0ebe6;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 3px 9px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cake-puzzle__tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.cake-puzzle__tile:focus-visible {
+  outline: 3px solid var(--hk-blue);
+  outline-offset: 2px;
+}
+
+.cake-puzzle__tile--empty {
+  cursor: default;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffeef6,
+    #ffeef6 5px,
+    #fff 5px,
+    #fff 10px
+  ) !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 182, 214, 0.5);
+}
+
+.cake-puzzle__tile--empty:active {
+  transform: none;
+}
+
+.cake-puzzle__tile--adjacent {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 4px var(--hk-pink),
+    0 0 0 6px var(--hk-red),
+    0 4px 14px rgba(227, 30, 36, 0.2);
+}
+
+.cake-puzzle-instructions {
+  margin: 0 0 14px;
+  text-align: left;
+  align-self: stretch;
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+  line-height: 1.55;
+  color: #333;
+}
+
+.cake-puzzle-instructions__lead {
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 1.06em;
+  line-height: 1.45;
+}
+
+.cake-puzzle-instructions ol {
+  margin: 0;
+  padding-left: 1.35em;
+}
+
+.cake-puzzle-instructions li {
+  margin-bottom: 10px;
+}
+
+.cake-puzzle-instructions li:last-child {
+  margin-bottom: 0;
+}
+
+.cake-puzzle-status {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--hk-red-dark);
+  text-align: center;
+}
+
+.cake-help-btn {
+  margin: 14px auto 2px;
+  display: block;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 3px solid var(--hk-pink);
+  background: #fff;
+  color: var(--hk-red-dark);
+  font-family: Fredoka, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(227, 30, 36, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cake-help-btn:hover:not(:disabled) {
+  transform: scale(1.04);
+  background: #fff5f9;
+  box-shadow: 0 4px 12px rgba(255, 122, 179, 0.25);
+}
+
+.cake-help-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cake-puzzle-win {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--hk-red-dark);
+  background: linear-gradient(180deg, #fff8fb, #ffe4f0);
+  box-shadow: 0 0 0 2px var(--hk-pink);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.cake-puzzle-win.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cake-puzzle.is-locked .cake-puzzle__tile:not(.cake-puzzle__tile--empty) {
+  cursor: default;
+  pointer-events: none;
 }
 
 /* Scene backdrops (paper / photo keep their own) */
@@ -177,30 +331,6 @@ button:hover {
 button:active {
   transform: scale(1.02) translateY(2px);
   box-shadow: 0 2px 0 var(--hk-red-dark), 0 4px 14px rgba(227, 30, 36, 0.28);
-}
-
-/* CAKE */
-.cake {
-  font-size: 80px;
-  cursor: pointer;
-  line-height: 1;
-  display: inline-block;
-  padding: 18px 22px;
-  border-radius: 50%;
-  background-color: var(--hk-pink-deep);
-  background-image: radial-gradient(circle at 50% 50%, #fff 2px, transparent 2.1px);
-  background-size: 12px 12px;
-  box-shadow:
-    0 0 0 4px #fff,
-    0 0 0 8px var(--hk-pink),
-    0 0 0 11px #fff,
-    0 0 0 14px var(--hk-red),
-    0 14px 32px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
-}
-
-.cake:hover {
-  transform: scale(1.08) rotate(-3deg);
 }
 
 /* ENVELOPE — match HK memo colors */
@@ -396,6 +526,12 @@ button:active {
   }
   .paper-inner {
     padding: 28px 14px 32px;
+  }
+
+  .cake-puzzle {
+    width: min(88vw, 300px);
+    gap: 5px;
+    padding: 8px;
   }
 }
 
@@ -649,13 +785,24 @@ button:active {
 </div>
 
 <div class="scene" id="cakeScene">
-  <div class="hk-scene-card">
+  <div class="hk-scene-card hk-puzzle-card">
     <div class="hk-scene-tape" aria-hidden="true"></div>
     <div class="hk-scene-bow" aria-hidden="true">
       <svg viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="24" rx="20" ry="18" fill="#e31e24"/><ellipse cx="50" cy="24" rx="20" ry="18" fill="#e31e24"/><rect x="33" y="14" width="6" height="18" rx="2" fill="#9a0a12"/><ellipse cx="36" cy="24" rx="9" ry="8" fill="#ff6b6b"/></svg>
     </div>
-    <p>Click the cake</p>
-    <div class="cake" onclick="next('envelope')">🎂</div>
+    <div class="cake-puzzle-instructions">
+      <p class="cake-puzzle-instructions__lead">But first, you need to solve this puzzle.</p>
+      <ol>
+        <li>Find the <strong>empty</strong> square. It has light stripes. There is no cake photo there.</li>
+        <li>Tap a <strong>cake</strong> square that is right beside the empty square (above, below, left, or right).</li>
+        <li>If a cake square has a <strong>pink and red border</strong>, you can tap that square.</li>
+        <li>Or tap <strong>Help</strong> below the puzzle. One correct piece will move for you.</li>
+      </ol>
+    </div>
+    <div id="cakePuzzle" class="cake-puzzle" role="group" aria-label="Birthday cake sliding puzzle, eight pieces"></div>
+    <button type="button" class="cake-help-btn" id="cakeHelpBtn">Help — move one piece for me</button>
+    <p id="cakePuzzleHint" class="cake-puzzle-status" hidden aria-live="polite"></p>
+    <div id="cakePuzzleWin" class="cake-puzzle-win" aria-live="polite" hidden>Perfect — you fixed it!</div>
   </div>
 </div>
 
@@ -665,7 +812,7 @@ button:active {
     <div class="hk-scene-bow" aria-hidden="true">
       <svg viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="24" rx="20" ry="18" fill="#e31e24"/><ellipse cx="50" cy="24" rx="20" ry="18" fill="#e31e24"/><rect x="33" y="14" width="6" height="18" rx="2" fill="#9a0a12"/><ellipse cx="36" cy="24" rx="9" ry="8" fill="#ff6b6b"/></svg>
     </div>
-    <p>Open the envelope</p>
+    <p>Well done, baby!<br>Open the envelop :3</p>
     <div class="envelope" id="env" onclick="openEnvelope()">
       <div class="flap"></div>
     </div>
@@ -752,6 +899,252 @@ button:active {
 function next(scene){
   document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
   document.getElementById(scene+'Scene').classList.add('active');
+  if (scene === 'cake') initCakePuzzle();
+}
+
+/* 3×3 sliding puzzle — realistic photo (Unsplash). Put cake.jpg next to index.html to use your own picture. */
+const CAKE_GRID = 3;
+const CAKE_SIZE = 9;
+/* Fewer moves = starts closer to solved (easier). Raise if you want it harder. */
+const CAKE_SHUFFLE_MOVES = 22;
+
+/* Realistic chocolate cake + berries — strong top/middle/bottom so tiles are easier to place */
+const CAKE_IMAGE_REMOTE =
+  'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&h=900&q=85';
+
+let cakePuzzleUrl = CAKE_IMAGE_REMOTE;
+
+const CAKE_SOLVED = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+let cakeState = null;
+let cakeLocked = false;
+
+function cakeEmptyIndex(state) {
+  return state.indexOf(0);
+}
+
+function cakeAdjacent(a, b) {
+  const ar = Math.floor(a / CAKE_GRID), ac = a % CAKE_GRID;
+  const br = Math.floor(b / CAKE_GRID), bc = b % CAKE_GRID;
+  return Math.abs(ar - br) + Math.abs(ac - bc) === 1;
+}
+
+function cakeNeighborIndices(empty) {
+  const er = Math.floor(empty / CAKE_GRID), ec = empty % CAKE_GRID;
+  const out = [];
+  if (er > 0) out.push(empty - CAKE_GRID);
+  if (er < CAKE_GRID - 1) out.push(empty + CAKE_GRID);
+  if (ec > 0) out.push(empty - 1);
+  if (ec < CAKE_GRID - 1) out.push(empty + 1);
+  return out;
+}
+
+/** One shortest-step move closer to the solved layout (BFS). */
+function cakeBfsFirstStepTowardSolved(start) {
+  const goalKey = CAKE_SOLVED.join(',');
+  const startKey = start.join(',');
+  if (startKey === goalKey) return null;
+
+  const queue = [];
+  const visited = new Set();
+  const parentKey = new Map();
+  const stateByKey = new Map();
+
+  queue.push(start);
+  visited.add(startKey);
+  parentKey.set(startKey, null);
+  stateByKey.set(startKey, start);
+
+  while (queue.length) {
+    const cur = queue.shift();
+    const empty = cur.indexOf(0);
+    for (const ni of cakeNeighborIndices(empty)) {
+      const next = cur.slice();
+      next[empty] = next[ni];
+      next[ni] = 0;
+      const nk = next.join(',');
+      if (visited.has(nk)) continue;
+      visited.add(nk);
+      parentKey.set(nk, cur.join(','));
+      stateByKey.set(nk, next);
+      queue.push(next);
+      if (nk === goalKey) {
+        const chain = [];
+        let k = goalKey;
+        while (true) {
+          chain.push(stateByKey.get(k));
+          const pk = parentKey.get(k);
+          if (pk === null) break;
+          k = pk;
+        }
+        chain.reverse();
+        return chain.length > 1 ? chain[1] : null;
+      }
+    }
+  }
+  return null;
+}
+
+function cakeCheckWinAfterMove() {
+  if (!cakeIsSolved(cakeState)) return false;
+  cakeLocked = true;
+  const winEl = document.getElementById('cakePuzzleWin');
+  winEl.hidden = false;
+  requestAnimationFrame(function () {
+    winEl.classList.add('is-visible');
+  });
+  setTimeout(function () {
+    next('envelope');
+  }, 1100);
+  return true;
+}
+
+function cakeApplyOneHelpStep() {
+  if (cakeLocked || !cakeState || cakeIsSolved(cakeState)) return;
+  const next = cakeBfsFirstStepTowardSolved(cakeState);
+  if (!next) return;
+  cakeState = next;
+  renderCakePuzzle();
+  cakeCheckWinAfterMove();
+}
+
+function onCakeHelpClick() {
+  cakeApplyOneHelpStep();
+}
+
+function cakeShuffle() {
+  const s = CAKE_SOLVED.slice();
+  let empty = cakeEmptyIndex(s);
+  for (let n = 0; n < CAKE_SHUFFLE_MOVES; n++) {
+    const neighbors = [];
+    const er = Math.floor(empty / CAKE_GRID), ec = empty % CAKE_GRID;
+    if (er > 0) neighbors.push(empty - CAKE_GRID);
+    if (er < CAKE_GRID - 1) neighbors.push(empty + CAKE_GRID);
+    if (ec > 0) neighbors.push(empty - 1);
+    if (ec < CAKE_GRID - 1) neighbors.push(empty + 1);
+    const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+    s[empty] = s[pick];
+    s[pick] = 0;
+    empty = pick;
+  }
+  return s;
+}
+
+function cakeIsSolved(state) {
+  return state.every((v, i) => v === CAKE_SOLVED[i]);
+}
+
+function cakePieceBg(piece) {
+  if (piece <= 0) return null;
+  const i = piece - 1;
+  const col = i % CAKE_GRID;
+  const row = Math.floor(i / CAKE_GRID);
+  return {
+    image: cakePuzzleUrl,
+    position: col * 50 + '% ' + row * 50 + '%',
+  };
+}
+
+function renderCakePuzzle() {
+  const board = document.getElementById('cakePuzzle');
+  const hint = document.getElementById('cakePuzzleHint');
+  const helpBtn = document.getElementById('cakeHelpBtn');
+  const winEl = document.getElementById('cakePuzzleWin');
+  if (!board || !cakeState) return;
+
+  winEl.classList.remove('is-visible');
+  winEl.hidden = true;
+  board.classList.toggle('is-locked', cakeLocked);
+  board.innerHTML = '';
+
+  const emptyIdx = cakeEmptyIndex(cakeState);
+
+  for (let i = 0; i < CAKE_SIZE; i++) {
+    const piece = cakeState[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cake-puzzle__tile';
+    btn.dataset.index = String(i);
+
+    if (piece === 0) {
+      btn.classList.add('cake-puzzle__tile--empty');
+      btn.setAttribute('aria-label', 'Empty square with stripes, no cake photo');
+      btn.disabled = true;
+    } else {
+      const bg = cakePieceBg(piece);
+      btn.style.backgroundImage = 'url("' + bg.image + '")';
+      btn.style.backgroundSize = CAKE_GRID * 100 + '% ' + CAKE_GRID * 100 + '%';
+      btn.style.backgroundPosition = bg.position;
+      btn.setAttribute('aria-label', 'Puzzle piece ' + piece);
+      btn.disabled = cakeLocked;
+      if (!cakeLocked && cakeAdjacent(i, emptyIdx)) {
+        btn.classList.add('cake-puzzle__tile--adjacent');
+      }
+    }
+    board.appendChild(btn);
+  }
+
+  if (hint) {
+    if (cakeLocked) {
+      hint.hidden = false;
+      hint.textContent = 'Opening the next part…';
+    } else {
+      hint.hidden = true;
+      hint.textContent = '';
+    }
+  }
+
+  if (helpBtn) {
+    helpBtn.disabled = cakeLocked || cakeIsSolved(cakeState);
+  }
+}
+
+function onCakePuzzleTap(e) {
+  if (cakeLocked || !cakeState) return;
+  const btn = e.target.closest('.cake-puzzle__tile');
+  if (!btn || btn.classList.contains('cake-puzzle__tile--empty')) return;
+
+  const i = parseInt(btn.dataset.index, 10);
+  const empty = cakeEmptyIndex(cakeState);
+  if (!cakeAdjacent(i, empty)) return;
+
+  cakeState[empty] = cakeState[i];
+  cakeState[i] = 0;
+  renderCakePuzzle();
+  cakeCheckWinAfterMove();
+}
+
+function initCakePuzzle() {
+  const board = document.getElementById('cakePuzzle');
+  if (!board) return;
+
+  board.removeEventListener('click', onCakePuzzleTap);
+  const helpBtn = document.getElementById('cakeHelpBtn');
+  if (helpBtn) {
+    helpBtn.removeEventListener('click', onCakeHelpClick);
+  }
+
+  function startPuzzle() {
+    cakeLocked = false;
+    do {
+      cakeState = cakeShuffle();
+    } while (cakeIsSolved(cakeState));
+    board.addEventListener('click', onCakePuzzleTap);
+    if (helpBtn) {
+      helpBtn.addEventListener('click', onCakeHelpClick);
+    }
+    renderCakePuzzle();
+  }
+
+  cakePuzzleUrl = CAKE_IMAGE_REMOTE;
+  const probe = new Image();
+  probe.onload = function () {
+    cakePuzzleUrl = 'cake.jpg';
+    startPuzzle();
+  };
+  probe.onerror = function () {
+    startPuzzle();
+  };
+  probe.src = 'cake.jpg';
 }
 
 function openEnvelope(){
